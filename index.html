@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           GLOBAL RESETS & APP ROUTER CORE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f4f7f9;
+        }
+
+        /* Screen Router Display Engine */
+        .page-view {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Active view display state */
+        .page-view.active-view {
+            display: flex;
+        }
+
+        /* ==========================================================================
+           SCREEN 1: LOGIN STYLES (Sunset Glassmorphic Card Layout)
+           ========================================================================== */
+        #login-page {
+            justify-content: center;
+            align-items: center;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        #login-page::before, #login-page::after {
+            content: '❤️';
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+        #login-page::before { top: 20%; left: 10%; }
+        #login-page::after { bottom: 30%; right: 15%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 40px 30px;
+            width: 420px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .login-container h1 {
+            color: #ffffff;
+            font-size: 3.5rem;
+            margin-bottom: 35px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            border: none;
+            border-radius: 15px;
+            background-color: rgba(240, 240, 240, 0.95);
+            font-size: 1rem;
+            color: #333;
+            outline: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(90deg, #ff007f 0%, #0000ff 100%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .login-btn:hover { opacity: 0.9; }
+
+        /* ==========================================================================
+           SCREEN 2: REGISTER STYLES (Clean Pastel Container Layout)
+           ========================================================================== */
+        #register-page {
+            justify-content: center;
+            align-items: center;
+            background-color: #eaddeb;
+        }
+
+        .register-card {
+            background-color: #d2b3d3;
+            width: 450px;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .register-card h2 {
+            color: #5c1d5c;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #651c5a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .register-btn:hover { background-color: #4d1344; }
+
+        /* ==========================================================================
+           SCREEN 3: CORE DASHBOARD SYSTEM APPARATUS WORKSPACE STYLES
+           ========================================================================== */
+        #dashboard-page {
+            flex-direction: column;
+            background-color: #f4f7f9;
+        }
+
+        header {
+            background-color: #1a446c;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .admin-dropdown { cursor: pointer; font-size: 1.1rem; }
+        .main-container { display: flex; flex: 1; width: 100%; }
+
+        sidebar {
+            width: 260px;
+            background-color: #1e3a5f;
+            color: white;
+            padding: 30px 0;
+        }
+
+        sidebar h2 { padding: 0 25px; font-size: 1.4rem; margin-bottom: 25px; }
+        sidebar ul { list-style: none; }
+        sidebar ul li a {
+            display: block;
+            padding: 15px 25px;
+            color: #b0c4de;
+            text-decoration: none;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        sidebar ul li a:hover, sidebar ul li a.active {
+            background-color: #152944;
+            color: white;
+            border-left: 4px solid #3498db;
+        }
+
+        .content-area { flex: 1; padding: 35px; overflow-y: auto; }
+        
+        /* Dashboard Content Panels Inner Visibility Switch Routing */
+        .dashboard-panel { display: none; }
+        .dashboard-panel.panel-active { display: block; }
+
+        /* Metric Widgets Structure styles */
+        .cards-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 35px; }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border-left: 6px solid #3498db;
+        }
+        .card h3 { color: #7f8c8d; font-size: 1.1rem; margin-bottom: 10px; font-weight: 500; }
+        .card .metric-value { font-size: 2.2rem; font-weight: 700; color: #2c3e50; }
+
+        /* Interactive Bar Graph Mockups Layout */
+        .chart-section { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .chart-section h3 { color: #2c3e50; font-size: 1.3rem; margin-bottom: 30px; }
+        
+        .bar-chart-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 30px;
+            height: 200px;
+            padding-left: 20px;
+            border-bottom: 2px solid #eaeded;
+        }
+
+        .bar {
+            flex: 1;
+            background-color: #3498db;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            max-width: 60px;
+        }
+        .bar-1 { height: 35%; }
+        .bar-2 { height: 85%; }
+        .bar-3 { height: 20%; }
+        .bar-4 { height: 45%; }
+        .bar-5 { height: 75%; }
+
+        /* Submenus Global Content Box Containers Styling */
+        .data-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .data-card h3 { margin-bottom: 20px; color: #1e3a5f; font-size: 1.4rem; border-bottom: 2px solid #f4f7f9; padding-bottom: 10px; }
+        
+        /* Layout Data Sheets Tables Components Formatting */
+        .styled-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .styled-table th, .styled-table td { padding: 15px 20px; border-bottom: 1px solid #eaeded; }
+        .styled-table th { background-color: #f8f9fa; color: #34495e; font-weight: 600; }
+        .styled-table tbody tr:hover { background-color: #fcfcfc; }
+        
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; color: white; display: inline-block; }
+        .badge.green { background-color: #2ecc71; }
+        .badge.orange { background-color: #e67e22; }
+
+        /* Profile Config Form styles */
+        .setting-row { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 500px;}
+        .setting-row label { color: #2c3e50; font-weight: 500; }
+        .setting-row input, .setting-row select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; width: 100%; }
+        .save-btn { background-color: #1e3a5f; color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+        /* ==========================================================================
+           SCREEN 4: DYNAMIC INNER STUDENT SHOWCASE PORTFOLIO ENGINE PANELS
+           ========================================================================== */
+        .portfolio-panel-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+        }
+
+        .side-banner { width: 180px; background-color: #1e3a5f; height: 100%; min-height: 450px; }
+        .portfolio-content { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; position: relative; }
+        .text-section { max-width: 450px; }
+        
+        .text-section h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 25px;
+        }
+
+        .text-section p { font-size: 1.2rem; color: #555555; line-height: 1.6; margin-bottom: 35px; }
+        
+        .view-profile-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: #1e3a5f;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .image-container { width: 350px; height: 440px; border-radius: 35px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .image-container img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="page-view active-view">
+        <div class="login-container">
+            <h1>Login</h1>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" placeholder="Enter Username">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Enter Password">
+                </div>
+                <button type="submit" class="login-btn">Next &rarr;</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-page" class="page-view">
+        <div class="register-card">
+            <h2>Register Account</h2>
+            <form id="registerForm">
+                <div class="form-group"><input type="text" placeholder="Enter Full Name"></div>
+                <div class="form-group"><input type="email" placeholder="Enter Email Address"></div>
+                <div class="form-group"><input type="password" placeholder="Create Password"></div>
+                <div class="form-group"><input type="password" placeholder="Confirm Password"></div>
+                <button type="submit" class="register-btn">Go to Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="page-view">
+        <header>
+            <h1>Dashboard</h1>
+            <div class="admin-dropdown" onclick="globalRoute('login-page')">Logout ▼</div>
+        </header>
+        <div class="main-container">
+            <sidebar>
+                <h2>Menu</h2>
+                <ul>
+                    <li><a id="nav-overview" class="active" onclick="switchDashboardTab('overview-panel', 'nav-overview')">Overview</a></li>
+                    <li><a id="nav-portfolio" onclick="switchDashboardTab('portfolio-panel', 'nav-portfolio')">Students Portfolio</a></li>
+                    <li><a id="nav-courses" onclick="switchDashboardTab('courses-panel', 'nav-courses')">Courses</a></li>
+                    <li><a id="nav-reports" onclick="switchDashboardTab('reports-panel', 'nav-reports')">Reports</a></li>
+                    <li><a id="nav-settings" onclick="switchDashboardTab('settings-panel', 'nav-settings')">Settings</a></li>
+                </ul>
+            </sidebar>
+
+            <main class="content-area">
+                
+                <div id="overview-panel" class="dashboard-panel panel-active">
+                    <div class="cards-row">
+                        <div class="card">
+                            <h3>Students</h3>
+                            <div class="metric-value">248</div>
+                        </div>
+                        <div class="card" style="border-left-color: #2ecc71;">
+                            <h3>Courses</h3>
+                            <div class="metric-value">12</div>
+                        </div>
+                        <div class="card" style="border-left-color: #e67e22;">
+                            <h3>Pass Rate</h3>
+                            <div class="metric-value">94%</div>
+                        </div>
+                    </div>
+                    <div class="chart-section">
+                        <h3>Performance Chart</h3>
+                        <div class="bar-chart-container">
+                            <div class="bar bar-1"></div>
+                            <div class="bar bar-2"></div>
+                            <div class="bar bar-3"></div>
+                            <div class="bar bar-4"></div>
+                            <div class="bar bar-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="portfolio-panel" class="dashboard-panel">
+                    <div class="portfolio-panel-layout">
+                        <div class="side-banner"></div>
+                        <div class="portfolio-content">
+                            <div class="text-section">
+                                <h1>STUDENT<br>PORTFOLIO</h1>
+                                <p>Creative student portfolio webpage design using only HTML and CSS.</p>
+                                <a onclick="alert('Viewing comprehensive student profile...')" class="view-profile-btn">View Profile</a>
+                            </div>
+                            <div class="image-container">
+                                <img src="WhatsApp Image 2026-05-20 at 3.34.07 AM.jpeg" alt="Student Portrait Showcase">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="courses-panel" class="dashboard-panel">
+                    <div class="data-card">
+                        <h3>Active Enrolled Courses</h3>
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>CS-101</strong></td>
+                                    <td>Introduction to Computer Science & Python</td>
+                                    <td>Information Technology</td>
+                                    <td><span class="badge green">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MA-204</strong></td>
+                                    <td>Discrete Mathematics & Analytical Logic Systems</td>
+                                    <td>Mathematics</td>
+                                    <td><span class="badge green">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>WD-302</strong></td>
+                                    <td>Advanced UI Architecture Design (HTML/CSS)</td>
+                                    <td>Computer Applications</td>
+                                    <td><span class="badge orange">Pending Review</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="reports-panel" class="dashboard-panel">
+                    <div class="data-card">
+                        <h3>Academic Performance Evaluation Summary Reports</h3>
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Assessment ID</th>
+                                    <th>Exam Category / Project Module</th>
+                                    <th>Submission Status</th>
+                                    <th>Average Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ASM-2026-12</td>
+                                    <td>Assignment 12: Wearable Computing & Activity Trackers Analysis</td>
+                                    <td><span class="badge green">Completed</span></td>
+                                    <td><strong>96%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>#EXM-2026-A</td>
+                                    <td>Mid-Semester Assessment Terminal Examination Evaluation</td>
+                                    <td><span class="badge green">Released</span></td>
+                                    <td><strong>91.4%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>#PRJ-2025-WM</td>
+                                    <td>Real-life Proposal Solutions for Smart Urban Waste Management</td>
+                                    <td><span class="badge green">Approved</span></td>
+                                    <td><strong>98%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="settings-panel" class="dashboard-panel">
+                    <div class="data-card">
+                        <h3>System Profile Preferences & Settings</h3>
+                        <form id="settingsForm" onsubmit="event.preventDefault(); alert('Profile System Options Successfully updated!');">
+                            <div class="setting-row">
+                                <label>Profile Display UI Language Options</label>
+                                <select>
+                                    <option>English (US)</option>
+                                    <option>Tamil (தமிழ்)</option>
+                                    <option>Hindi (हिंदी)</option>
+                                </select>
+                            </div>
+                            <div class="setting-row">
+                                <label>System Notification Email Address Channel</label>
+                                <input type="email" value="admin@institution.edu.in" placeholder="Enter Admin Mail Node">
+                            </div>
+                            <div class="setting-row">
+                                <label>Preferred Workspace Panel Accent Color Theme</label>
+                                <select>
+                                    <option>Classic Corporate Oceanic Blue</option>
+                                    <option>Dark Mode Charcoal Velvet</option>
+                                    <option>Minimalist Pure White</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="save-btn">Update Profile Options</button>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // 1. Primary Screen Navigation Core Controller Logic
+        function globalRoute(pageViewId) {
+            const screens = document.querySelectorAll('.page-view');
+            screens.forEach(screen => screen.classList.remove('active-view'));
+            
+            const targetScreen = document.getElementById(pageViewId);
+            if (targetScreen) {
+                targetScreen.classList.add('active-view');
+            }
+        }
+
+        // 2. Dashboard Inner Views Tab Controller Logic
+        function switchDashboardTab(contentPanelId, actionLinkId) {
+            const panels = document.querySelectorAll('.dashboard-panel');
+            panels.forEach(panel => panel.classList.remove('panel-active'));
+
+            const navLinks = document.querySelectorAll('sidebar ul li a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(contentPanelId).classList.add('panel-active');
+            document.getElementById(actionLinkId).classList.add('active');
+        }
+
+        // STEP 1: Login form moves directly to Register Screen 
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            globalRoute('register-page'); 
+        });
+
+        // STEP 2: Register form lets you input anything or nothing and immediately unlocks Dashboard
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            globalRoute('dashboard-page'); 
+        });
+    </script>
+</body>
+</html>

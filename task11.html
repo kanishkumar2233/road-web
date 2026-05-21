@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Romantic Login</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop') no-repeat center center/cover;
+    }
+
+    .login-box{
+      width:400px;
+      padding:40px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+      text-align:center;
+      color:white;
+    }
+
+    .login-box h1{
+      font-size:60px;
+      margin-bottom:30px;
+      text-shadow:0 0 10px rgba(0,0,0,0.4);
+    }
+
+    .input-box{
+      width:100%;
+      height:55px;
+      background:white;
+      border-radius:15px;
+      margin:18px 0;
+      display:flex;
+      align-items:center;
+      padding:0 15px;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    /* Highlight box when typing */
+    .input-box:focus-within {
+      border-color: #ff4fd8;
+    }
+
+    .input-box i{
+      color:#999;
+      font-size:18px;
+      margin-right:10px;
+    }
+
+    .input-box input{
+      width:100%;
+      height: 100%;
+      border:none;
+      outline:none;
+      font-size:18px;
+      background:transparent;
+      color: #333;
+    }
+
+    .login-btn{
+      width:100%;
+      height:50px;
+      border:none;
+      border-radius:15px;
+      margin-top:20px;
+      font-size:22px;
+      color:white;
+      cursor:pointer;
+      background:linear-gradient(90deg,#ff4fd8,#008cff);
+      transition:0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-btn:hover{
+      transform:scale(1.03);
+    }
+
+    .login-btn:disabled {
+      background: #888;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .line{
+      width:100%;
+      height:1px;
+      background:rgba(255,255,255,0.5);
+      margin:25px 0;
+    }
+
+    .signup{
+      font-size:18px;
+      color:white;
+    }
+
+    .signup a{
+      color:white;
+      font-weight:bold;
+      text-decoration:none;
+    }
+
+    .signup a:hover{
+      text-decoration:underline;
+    }
+
+    /* Message banner styling */
+    .message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 15px;
+      display: none;
+    }
+    .message.success {
+      display: block;
+      background: rgba(46, 204, 113, 0.3);
+      border: 1px solid #2ecc71;
+    }
+    .message.error {
+      display: block;
+      background: rgba(231, 76, 60, 0.3);
+      border: 1px solid #e74c3c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h1>Login</h1>
+
+    <!-- Wrapped controls inside a semantic form tag -->
+    <form id="loginForm">
+      <div class="input-box">
+        <i class="fa-regular fa-user"></i>
+        <!-- Added name and required properties -->
+        <input type="text" id="username" name="username" placeholder="Enter Username" required>
+      </div>
+
+      <div class="input-box">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="password" name="password" placeholder="Enter Password" required>
+      </div>
+
+      <!-- Set type="submit" so the form knows this handles the action -->
+      <button type="submit" class="login-btn" id="submitBtn">
+        <span>Login</span> <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div id="msgBox" class="message"></div>
+
+    <div class="line"></div>
+
+    <p class="signup">
+      Don't have an account?
+      <a href="#" onclick="alert('Signup click simulated!')">Sign up</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      // 1. Prevent the page from refreshing on form submit
+      event.preventDefault();
+
+      const usernameInput = document.getElementById('username').value.trim();
+      const passwordInput = document.getElementById('password').value;
+      const submitBtn = document.getElementById('submitBtn');
+      const msgBox = document.getElementById('msgBox');
+
+      // 2. Simple front-end validation check
+      if (!usernameInput || !passwordInput) {
+        showMessage('Please fill out all fields.', 'error');
+        return;
+      }
+
+      // 3. UI feedback state (Simulating a network request)
+      submitBtn.disabled = true;
+      submitBtn.querySelector('span').innerText = 'Logging in...';
+      submitBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
+      msgBox.style.display = 'none';
+
+      setTimeout(() => {
+        // 4. Mock login logic (Replace this block with your actual API fetch requests later)
+        if (usernameInput === "admin" && passwordInput === "password123") {
+          showMessage('Login successful! Welcome back.', 'success');
+          
+          // Reset elements
+          submitBtn.querySelector('span').innerText = 'Success!';
+          submitBtn.querySelector('i').className = 'fa-solid fa-check';
+          
+          // Example redirect: window.location.href = "/dashboard";
+        } else {
+          showMessage('Invalid username or password. Try admin / password123', 'error');
+          
+          // Re-enable button on failure
+          submitBtn.disabled = false;
+          submitBtn.querySelector('span').innerText = 'Login';
+          submitBtn.querySelector('i').className = 'fa-solid fa-arrow-right';
+        }
+      }, 1200); // Simulated delay of 1.2 seconds
+    });
+
+    function showMessage(text, type) {
+      const msgBox = document.getElementById('msgBox');
+      msgBox.innerText = text;
+      msgBox.className = `message ${type}`;
+    }
+  </script>
+
+</body>
+</html>

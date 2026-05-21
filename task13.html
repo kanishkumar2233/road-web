@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    background:#f0f2f5;
+}
+
+/* COMMON */
+
+.page-view{
+    display:none;
+    width:100%;
+    min-height:100vh;
+}
+
+.page-view.active{
+    display:flex;
+}
+
+/* ================= LOGIN PAGE ================= */
+
+#login-page{
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),
+    url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1920&q=80');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.glass-card{
+    width:400px;
+    padding:40px;
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    text-align:center;
+}
+
+.glass-card h2{
+    color:white;
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+.input-group{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.input-group span{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#555;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px 15px 15px 50px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#ff007f,#0000ff);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.footer-text{
+    color:white;
+    margin-top:20px;
+}
+
+.footer-text span{
+    color:#ff4081;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* HEARTS */
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:24px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+/* ================= REGISTER PAGE ================= */
+
+#register-page{
+    justify-content:center;
+    align-items:center;
+    background:#eaddeb;
+}
+
+.register-card{
+    width:420px;
+    background:#cca4ca;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.register-card h2{
+    margin-bottom:25px;
+    color:#511845;
+}
+
+.register-card input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+.register-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#511845;
+    color:white;
+    cursor:pointer;
+}
+
+/* ================= PORTFOLIO PAGE ================= */
+
+#portfolio-page{
+    min-height:100vh;
+    background:white;
+    grid-template-columns:25% 40% 35%;
+}
+
+#portfolio-page.active{
+    display:grid;
+}
+
+.left-panel{
+    background:#1d3b6a;
+}
+
+.portfolio-content{
+    padding:80px 40px;
+}
+
+.portfolio-content h1{
+    font-size:60px;
+    margin-bottom:25px;
+}
+
+.portfolio-content p{
+    font-size:20px;
+    color:#555;
+    margin-bottom:30px;
+}
+
+.view-btn{
+    padding:14px 30px;
+    border:none;
+    border-radius:8px;
+    background:#1d3b6a;
+    color:white;
+    cursor:pointer;
+}
+
+.right-panel{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.right-panel img{
+    width:80%;
+    height:80%;
+    object-fit:cover;
+    border-radius:30px;
+}
+
+/* ================= MARK PAGE ================= */
+
+#marks-page{
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),
+    url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1920&q=80');
+
+    background-size:cover;
+    background-position:center;
+}
+
+table{
+    width:500px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#00008b;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+tr:nth-child(even){
+    background:#90ee90;
+}
+
+tr:nth-child(odd){
+    background:#ffb6c1;
+}
+
+.dashboard-btn{
+    margin-top:30px;
+    padding:14px 25px;
+    border:none;
+    border-radius:8px;
+    background:#00008b;
+    color:white;
+    cursor:pointer;
+}
+
+/* ================= DASHBOARD PAGE ================= */
+
+#dashboard-page{
+    background:#cbd7e3;
+    min-height:100vh;
+    padding:20px;
+}
+
+#dashboard-page.active{
+    display:block;
+}
+
+.dashboard-container{
+    width:100%;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+/* HEADER */
+
+.dashboard-header{
+    background:#1d3b6a;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* BODY */
+
+.dashboard-body{
+    display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:220px;
+    min-height:85vh;
+    background:#1d3b6a;
+}
+
+.sidebar h3{
+    color:white;
+    padding:20px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    padding:14px 20px;
+    text-decoration:none;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.1);
+}
+
+/* CONTENT */
+
+.content{
+    flex:1;
+    padding:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:#f4f7fa;
+    padding:20px;
+    border-radius:12px;
+}
+
+.card h4{
+    margin-bottom:10px;
+}
+
+.value{
+    font-size:35px;
+    color:#1d3b6a;
+    font-weight:bold;
+}
+
+/* CHART */
+
+.chart{
+    margin-top:30px;
+    background:#f4f7fa;
+    padding:25px;
+    border-radius:12px;
+}
+
+.bars{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-around;
+    height:220px;
+    margin-top:20px;
+}
+
+.bar{
+    width:50px;
+    background:#2b84b7;
+    border-radius:8px 8px 0 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login-page" class="page-view active">
+
+    <div class="heart" style="left:10%; animation-delay:0s;">❤️</div>
+    <div class="heart" style="left:30%; animation-delay:2s;">❤️</div>
+    <div class="heart" style="left:60%; animation-delay:1s;">❤️</div>
+    <div class="heart" style="left:80%; animation-delay:3s;">❤️</div>
+
+    <div class="glass-card">
+
+        <h2>Login</h2>
+
+        <div class="input-group">
+            <span class="material-symbols-outlined">person</span>
+            <input type="text" placeholder="Username">
+        </div>
+
+        <div class="input-group">
+            <span class="material-symbols-outlined">lock</span>
+            <input type="password" placeholder="Password">
+        </div>
+
+        <button class="login-btn"
+        onclick="switchPage('register-page')">
+            Login →
+        </button>
+
+        <div class="footer-text">
+            Don't have account ?
+            <span onclick="switchPage('register-page')">
+                Sign Up
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- REGISTER -->
+
+<div id="register-page" class="page-view">
+
+    <div class="register-card">
+
+        <h2>Register</h2>
+
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <input type="password" placeholder="Confirm Password">
+
+        <button class="register-btn"
+        onclick="switchPage('portfolio-page')">
+            Register
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PORTFOLIO -->
+
+<div id="portfolio-page" class="page-view">
+
+    <div class="left-panel"></div>
+
+    <div class="portfolio-content">
+
+        <h1>STUDENT<br>PORTFOLIO</h1>
+
+        <p>
+            Creative student portfolio webpage using HTML and CSS.
+        </p>
+
+        <button class="view-btn"
+        onclick="switchPage('marks-page')">
+            View Marks
+        </button>
+
+    </div>
+
+    <div class="right-panel">
+
+        <img src="WhatsApp Image 2026-05-20 at 3.34.07 AM.jpeg">
+
+    </div>
+
+</div>
+
+<!-- MARKS -->
+
+<div id="marks-page" class="page-view">
+
+    <table border="1">
+
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Mark</th>
+        </tr>
+
+        <tr>
+            <td>Barath</td>
+            <td>CSE</td>
+            <td>85</td>
+        </tr>
+
+        <tr>
+            <td>Guna</td>
+            <td>IT</td>
+            <td>90</td>
+        </tr>
+
+        <tr>
+            <td>Gokul</td>
+            <td>ECE</td>
+            <td>88</td>
+        </tr>
+
+        <tr>
+            <td>Gandhi</td>
+            <td>MECH</td>
+            <td>75</td>
+        </tr>
+
+        <tr>
+            <td>Balaji</td>
+            <td>CIVIL</td>
+            <td>80</td>
+        </tr>
+
+        <tr>
+            <td>Abinash</td>
+            <td>EEE</td>
+            <td>92</td>
+        </tr>
+
+    </table>
+
+    <button class="dashboard-btn"
+    onclick="switchPage('dashboard-page')">
+        Go To Dashboard
+    </button>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard-page" class="page-view">
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-header">
+
+            <h2>Dashboard</h2>
+
+            <h3>Admin ▼</h3>
+
+        </div>
+
+        <div class="dashboard-body">
+
+            <div class="sidebar">
+
+                <h3>Menu</h3>
+
+                <a href="#">Overview</a>
+                <a href="#">Students</a>
+                <a href="#">Courses</a>
+                <a href="#">Reports</a>
+                <a href="#">Settings</a>
+
+            </div>
+
+            <div class="content">
+
+                <div class="cards">
+
+                    <div class="card">
+                        <h4>Students</h4>
+                        <div class="value">248</div>
+                    </div>
+
+                    <div class="card">
+                        <h4>Courses</h4>
+                        <div class="value">12</div>
+                    </div>
+
+                    <div class="card">
+                        <h4>Pass Rate</h4>
+                        <div class="value">94%</div>
+                    </div>
+
+                </div>
+
+                <div class="chart">
+
+                    <h3>Performance Chart</h3>
+
+                    <div class="bars">
+
+                        <div class="bar" style="height:50px;"></div>
+                        <div class="bar" style="height:120px;"></div>
+                        <div class="bar" style="height:150px;"></div>
+                        <div class="bar" style="height:80px;"></div>
+                        <div class="bar" style="height:170px;"></div>
+                        <div class="bar" style="height:100px;"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function switchPage(pageId){
+
+    let pages=document.querySelectorAll('.page-view');
+
+    pages.forEach(function(page){
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>

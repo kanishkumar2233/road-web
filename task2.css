@@ -1,0 +1,26 @@
+body{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color: aliceblue;
+    padding: 40px;
+    background-image: url("annamalai-chennai.avif");
+    background-position: center;
+    background-size: cover;
+    background-position-x: center;
+    background-repeat: repeat;
+}
+p{
+    color: #4319a3;
+    font-size: 18px;
+    line-height: 2.6;
+}
+
+strong{
+    color: #a39519;
+}
+em{
+    color: aqua;
+}
+mark{
+    background: #a39519
+    padding : 2px
+}
